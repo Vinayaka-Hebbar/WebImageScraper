@@ -100,7 +100,7 @@ public sealed partial class WebPlatformServices : IPlatformServices
 
     private async Task EnsureReadyAsync()
     {
-        _jsModuleTask ??= JSHost.ImportAsync("scraper", "./scraper.js");
+        _jsModuleTask ??= JSHost.ImportAsync("scraper", "../scraper.js");
         await _jsModuleTask;
         if (_http.BaseAddress is null)
         {
