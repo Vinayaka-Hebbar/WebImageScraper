@@ -1,0 +1,32 @@
+<View xmlns="urn:nativeui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:WebImageScraper"
+      x:Class="WebImageScraper.Views.LightboxDialogView"
+      x:DataType="local:MainViewModel">
+
+    <Dialog x:Name="DialogHost"
+            Class="lightbox-dialog"
+            IsModal="True"
+            Title="{Binding LightboxTitle}"
+            Description="{Binding LightboxMeta}">
+        <StackPanel Class="lightbox-body" Spacing="12">
+            <View Class="lightbox-preview">
+                <Image Class="lightbox-image"
+                       Source="{Binding LightboxImageUrl}"
+                       AltText="{Binding LightboxTitle}"
+                       Stretch="Uniform" />
+            </View>
+            <Text Class="lightbox-url" Value="{Binding LightboxUrl}" />
+        </StackPanel>
+        <Dialog.Footer>
+            <StackPanel Class="lightbox-footer" Orientation="Horizontal" Spacing="8">
+                <Button Class="secondary-btn" Text="Previous" Command="{Binding PreviousImageCommand}" />
+                <Button Class="secondary-btn" Text="Next" Command="{Binding NextImageCommand}" />
+                <Button Class="secondary-btn" Text="Copy URL" Command="{Binding CopyLightboxUrlCommand}" />
+                <Button Class="primary-btn" Text="Download" Command="{Binding DownloadLightboxImageCommand}" />
+                <Button Class="secondary-btn" Text="Close" Command="{Binding CloseLightboxCommand}" />
+            </StackPanel>
+        </Dialog.Footer>
+    </Dialog>
+
+</View>

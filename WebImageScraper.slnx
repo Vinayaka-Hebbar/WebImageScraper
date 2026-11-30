@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WebImageScraper.MacOS/WebImageScraper.MacOS.csproj" />
+    <Project Path="src/WebImageScraper.Shared/WebImageScraper.Shared.csproj" />
+    <Project Path="src/WebImageScraper.Web.Server/WebImageScraper.Web.Server.csproj" />
+    <Project Path="src/WebImageScraper.Web/WebImageScraper.Web.csproj" />
+  </Folder>
+</Solution>

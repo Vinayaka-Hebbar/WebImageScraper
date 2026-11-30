@@ -1,0 +1,92 @@
+<View xmlns="urn:nativeui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:WebImageScraper"
+      x:Class="WebImageScraper.Views.HeaderToolbarView"
+      x:DataType="local:MainViewModel"
+      Class="header-card">
+
+    <StackPanel Spacing="14">
+        <Grid Columns="*, Auto" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <Text Class="app-title" Value="Web Image Scraper" />
+                <Text Class="app-subtitle" Value="Extract, filter, inspect, and download all images from any web page" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Class="header-actions" Orientation="Horizontal" Spacing="8">
+                <StackPanel Class="status-badge" Orientation="Horizontal" Spacing="6">
+                    <View Class="status-dot" />
+                    <Text Class="status-count" Value="{Binding CountLabel}" />
+                </StackPanel>
+                <Button Class="primary-btn"
+                        Text="{Binding DownloadSelectedText}"
+                        Command="{Binding DownloadSelectedCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- URL Bar -->
+        <Grid Columns="*, Auto" ColumnSpacing="8">
+            <Input x:Name="UrlInput"
+                   Grid.Column="0"
+                   Class="url-input"
+                   Value="{Binding Url, Mode=TwoWay}"
+                   Placeholder="https://example.com" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Class="primary-btn scrape-btn"
+                        Command="{Binding ScrapeCommand}"
+                        Text="{Binding ScrapeButtonText}"
+                        IsVisible="{Binding IsNotScraping}" />
+                <Button Class="secondary-btn scrape-btn"
+                        Text="Cancel"
+                        Command="{Binding CancelCommand}"
+                        IsVisible="{Binding IsScraping}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Progress & Status -->
+        <ProgressBar Class="scrape-progress"
+                     Value="{Binding ProgressValue}"
+                     Maximum="{Binding ProgressMaximum}"
+                     IsIndeterminate="{Binding IsIndeterminateProgress}"
+                     IsVisible="{Binding IsScraping}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Text Class="status-text" Value="{Binding StatusMessage}" />
+            <Text Class="error-text" Value="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+        </StackPanel>
+
+        <!-- Recent URLs -->
+        <StackPanel Class="recent-row" Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasRecentUrls}">
+            <Text Class="recent-label" Value="Recent:" />
+            <StackPanel x:Name="RecentUrlsPanel" Orientation="Horizontal" Spacing="6" />
+        </StackPanel>
+
+        <!-- Filter Bar -->
+        <View Class="divider" />
+        <Grid Columns="*, Auto" ColumnSpacing="12">
+            <ToggleGroup Grid.Column="0"
+                         Class="format-filters"
+                         SelectionMode="Single"
+                         IsRequired="True">
+                <Toggle Class="filter-chip" Content="{Binding AllFilterLabel}" IsPressed="{Binding IsAllFormat, Mode=TwoWay}" />
+                <Toggle Class="filter-chip" Content="{Binding PngFilterLabel}" IsPressed="{Binding IsPngFormat, Mode=TwoWay}" />
+                <Toggle Class="filter-chip" Content="{Binding JpgFilterLabel}" IsPressed="{Binding IsJpgFormat, Mode=TwoWay}" />
+                <Toggle Class="filter-chip" Content="{Binding WebpFilterLabel}" IsPressed="{Binding IsWebpFormat, Mode=TwoWay}" />
+                <Toggle Class="filter-chip" Content="{Binding SvgFilterLabel}" IsPressed="{Binding IsSvgFormat, Mode=TwoWay}" />
+                <Toggle Class="filter-chip" Content="{Binding GifFilterLabel}" IsPressed="{Binding IsGifFormat, Mode=TwoWay}" />
+            </ToggleGroup>
+
+            <StackPanel Grid.Column="1" Class="filter-controls" Orientation="Horizontal" Spacing="8">
+                <Input Class="search-input"
+                       Value="{Binding SearchQuery, Mode=TwoWay}"
+                       Placeholder="Filter by filename or alt..." />
+                <Select Class="styled-select"
+                        ItemsSource="{Binding SizeFilterOptions}"
+                        SelectedItem="{Binding SizeFilter, Mode=TwoWay}" />
+                <Button Class="secondary-btn"
+                        Text="{Binding SelectAllText}"
+                        Command="{Binding SelectAllCommand}" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+
+</View>

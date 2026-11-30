@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WebImageScraper.MacOS</RootNamespace>
+    <Product>WebImageScraper</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NativeUI.Controls" />
+    <PackageReference Include="NativeUI.Controls.MacOS" />
+    <PackageReference Include="NativeUI.Core" />
+    <ProjectReference Include="..\WebImageScraper.Shared\WebImageScraper.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

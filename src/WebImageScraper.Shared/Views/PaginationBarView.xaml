@@ -1,0 +1,30 @@
+<View xmlns="urn:nativeui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:WebImageScraper"
+      x:Class="WebImageScraper.Views.PaginationBarView"
+      x:DataType="local:MainViewModel"
+      Class="pagination-bar">
+
+    <Grid Columns="*, Auto" ColumnSpacing="12">
+        <StackPanel Grid.Column="0" Class="pagination-info" Orientation="Horizontal" Spacing="12">
+            <Text Class="page-range" Value="{Binding PageRangeText}" />
+            <StackPanel Orientation="Horizontal" Spacing="6" Class="page-size-group">
+                <Text Class="page-size-label" Value="Per page:" />
+                <Select Class="styled-select"
+                        ItemsSource="{Binding PageSizeOptions}"
+                        SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Class="pagination-controls" Orientation="Horizontal" Spacing="6">
+            <Button Class="page-btn"
+                    Text="Prev"
+                    Command="{Binding PreviousPageCommand}" />
+            <StackPanel x:Name="PageNumbersPanel" Orientation="Horizontal" Spacing="6" />
+            <Button Class="page-btn"
+                    Text="Next"
+                    Command="{Binding NextPageCommand}" />
+        </StackPanel>
+    </Grid>
+
+</View>

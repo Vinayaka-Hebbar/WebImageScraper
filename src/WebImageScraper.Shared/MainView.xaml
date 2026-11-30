@@ -1,0 +1,36 @@
+<View xmlns="urn:nativeui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:WebImageScraper"
+      xmlns:views="clr-namespace:WebImageScraper.Views"
+      x:Class="WebImageScraper.MainView"
+      x:DataType="local:MainViewModel"
+      Class="page">
+
+    <ScrollView Class="page-scroll">
+        <StackPanel Class="page-center">
+            <StackPanel Class="container" Spacing="20">
+
+                <views:HeaderToolbarView />
+
+                <!-- Empty State -->
+                <StackPanel Class="empty-card" Spacing="8" IsVisible="{Binding IsEmpty}">
+                    <Text Class="empty-title" Value="No images to display" />
+                    <Text Class="empty-subtitle" Value="Enter a website URL above and click Scrape Images, or adjust your active filters." />
+                </StackPanel>
+
+                <!-- Gallery Grid -->
+                <Grid x:Name="GalleryGrid"
+                      Class="gallery-grid"
+                      Columns="*, *, *, *"
+                      ColumnSpacing="16"
+                      RowSpacing="16" />
+
+                <views:PaginationBarView />
+
+            </StackPanel>
+        </StackPanel>
+    </ScrollView>
+
+    <views:LightboxDialogView x:Name="LightboxDialog" />
+
+</View>

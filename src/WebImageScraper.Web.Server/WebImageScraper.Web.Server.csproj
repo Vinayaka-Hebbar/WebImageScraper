@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ViewsReference Include="..\WebImageScraper.Shared\WebImageScraper.Shared.csproj" />
+    <ProjectReference Include="..\WebImageScraper.Web\WebImageScraper.Web.csproj" ReferenceOutputAssembly="false" />
+    <PackageReference Include="NativeUI.Controls.Web" ExcludeAssets="compile;runtime" />
+    <PackageReference Include="NativeUI.Controls.Web.Server" />
+    <PackageReference Include="NativeUI.Web.Compiler" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

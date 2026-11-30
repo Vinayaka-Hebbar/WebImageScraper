@@ -1,0 +1,41 @@
+<View xmlns="urn:nativeui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:models="clr-namespace:WebImageScraper.Models"
+      x:Class="WebImageScraper.Views.ImageCardView"
+      x:DataType="models:ScrapedImage"
+      Class="image-card">
+
+    <StackPanel>
+        <View Class="preview-box">
+            <StackPanel Class="preview-center">
+                <Image x:Name="ThumbnailImage"
+                       Class="thumb-image"
+                       Source="{Binding Url}"
+                       AltText="{Binding DisplayName}"
+                       Stretch="Uniform" />
+                <Text x:Name="FallbackText"
+                      Class="thumb-fallback"
+                      Value="Preview unavailable"
+                      IsVisible="False" />
+            </StackPanel>
+            <CheckBox Class="card-checkbox"
+                      IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+            <Badge Class="format-badge"
+                   Content="{Binding Format}" />
+        </View>
+
+        <StackPanel Class="card-body" Spacing="4">
+            <Text Class="card-title" Value="{Binding DisplayName}" />
+            <Text Class="card-stats" Value="{Binding CardStats}" />
+            <Grid Class="card-footer" Columns="*, Auto" ColumnSpacing="8">
+                <Text Grid.Column="0" Class="card-tag" Value="{Binding SourceTag}" />
+                <StackPanel Grid.Column="1" Class="card-actions" Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="CopyButton" Class="link-btn" Text="Copy" />
+                    <Button x:Name="SaveButton" Class="link-btn" Text="Save" />
+                    <Button x:Name="InspectButton" Class="link-btn primary-link" Text="Inspect" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+
+</View>
