@@ -1,9 +1,13 @@
 name: Deploy Static WASM UI to GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
+    inputs:
+      aot:
+        description: "Enable full WASM AOT compilation"
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: read
@@ -26,11 +30,15 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Install wasm-tools workload (for AOT)
+        if: ${{ inputs.aot }}
+        run: dotnet workload install wasm-tools-net10 || dotnet workload install wasm-tools
+
       - name: Restore dependencies
         run: dotnet restore src/WebImageScraper.Web/WebImageScraper.Web.csproj
 
       - name: Publish Static WASM UI
-        run: dotnet publish src/WebImageScraper.Web/WebImageScraper.Web.csproj -c Release --no-restore -o publish
+        run: dotnet publish src/WebImageScraper.Web/WebImageScraper.Web.csproj -c Release --no-restore -p:RunAOTCompilation=${{ inputs.aot }} -o publish
 
       - name: Prepare GitHub Pages artifacts
         run: |
